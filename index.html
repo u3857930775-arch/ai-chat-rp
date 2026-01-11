@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aetherium Chronicles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom keyframes for enhanced, realistic space animations */
+      @keyframes slow-spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      
+      @keyframes realistic-twinkle {
+        0%, 100% { opacity: 0.6; }
+        30% { opacity: 1; }
+        70% { opacity: 0.4; }
+      }
+
+      @keyframes nebula-drift {
+        0% { transform: translate(0, 0); }
+        50% { transform: translate(3vw, -4vh); }
+        100% { transform: translate(0, 0); }
+      }
+
+      @keyframes supernova-flash {
+        0%, 100% {
+          transform: scale(0.01);
+          opacity: 0;
+          box-shadow: 0 0 0 0 transparent;
+        }
+        
+        /* Bright, initial flash */
+        2% {
+          transform: scale(1);
+          opacity: 1;
+          filter: brightness(5);
+          box-shadow: 0 0 10rem 5rem #fff, 0 0 5rem 2rem #fef08a, 0 0 1rem 0.5rem #fff;
+        }
+        
+        /* Core fades, shockwave expands with color shift */
+        15% {
+          transform: scale(0.9);
+          opacity: 0.5;
+          filter: brightness(1.5);
+          box-shadow: 0 0 30rem 15rem rgba(255, 200, 150, 0.3); /* Expanding orange shockwave */
+        }
+        
+        /* Shockwave continues to expand and fade */
+        50% {
+          transform: scale(0.5);
+          opacity: 0;
+          box-shadow: 0 0 50rem 25rem rgba(255, 100, 100, 0.1); /* Fading red shockwave */
+        }
+      }
+      
+      @keyframes dust-pan {
+          from { background-position: 0% 50%; }
+          to { background-position: 200% 50%; }
+      }
+
+      @keyframes pulsar-pulse {
+        0%, 100% {
+          transform: scale(1);
+          box-shadow: 0 0 4px 1px rgba(200, 220, 255, 0.4);
+        }
+        50% {
+          transform: scale(1.2);
+          box-shadow: 0 0 10px 3px #fff, 0 0 20px 8px rgba(200, 220, 255, 0.7);
+        }
+      }
+
+      @keyframes beam-spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      @keyframes quasar-shimmer {
+        0%, 100% { filter: brightness(2.5); transform: scale(1); }
+        30% { filter: brightness(3.5); transform: scale(1.05); }
+        70% { filter: brightness(2); transform: scale(0.98); }
+      }
+
+      @keyframes fade-out-indicator {
+        0%, 80% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      .animate-fade-out {
+        animation: fade-out-indicator 2s ease-in-out forwards;
+      }
+      
+      @keyframes shake {
+        10%, 90% { transform: translate3d(-1px, 0, 0); }
+        20%, 80% { transform: translate3d(2px, 0, 0); }
+        30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+        40%, 60% { transform: translate3d(4px, 0, 0); }
+      }
+      .animate-shake {
+        animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+      }
+
+      @keyframes fade-out-long {
+        0%, 80% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      .animate-fade-out-long {
+        animation: fade-out-long 5s ease-in-out forwards;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-black">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
